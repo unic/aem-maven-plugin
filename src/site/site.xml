@@ -19,13 +19,13 @@ specific language governing permissions and limitations
 under the License.
 -->
 
-<project xmlns="http://maven.apache.org/DECORATION/1.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/DECORATION/1.0.0 http://maven.apache.org/xsd/decoration-1.0.0.xsd">
+<site xmlns="http://maven.apache.org/SITE/2.0.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
     <skin>
         <groupId>org.apache.maven.skins</groupId>
         <artifactId>maven-fluido-skin</artifactId>
-        <version>1.7</version>
+        <version>2.1.0</version>
     </skin>
     <body>
         <menu name="Overview">
@@ -34,9 +34,10 @@ under the License.
             <item name="License" href="http://www.apache.org/licenses/"/>
         </menu>
         <menu name="Examples">
-            <item name="Start, stop and kill an AEM instance" href="/examples/starting-and-stopping-local-aem-instance.html"/>
+            <item name="Start, stop and kill an AEM instance"
+                  href="/examples/starting-and-stopping-local-aem-instance.html"/>
             <item name="Deploy files and artifacts to AEM" href="/examples/deploying-build-artifacts.html"/>
             <item name="Configure Continuous Integration" href="/examples/continuous-integration.html"/>
         </menu>
     </body>
-</project>
+</site>
