@@ -52,7 +52,7 @@ import static java.util.regex.Pattern.compile;
 @Mojo(name = "kill", threadSafe = true, requiresProject = false)
 public class Kill extends AemMojo {
     // A process, it's command line and PID are returned by JPS and PS in this format.
-    private static final Pattern JPS_LIKE_AEM_PID = compile("^[\\s]*(?<pid>[0-9]+)[\\s]+.*(?<process>(cq.?|aem.?)-.*\\.jar .*)$", MULTILINE);
+    private static final Pattern JPS_LIKE_AEM_PID =compile("^.*(?<process>(cq.?|aem.?)-.*\\.jar\\b.*),(?<pid>[0-9]+)$", MULTILINE);
     // The WMIC command we are using returns this format.
     private static final Pattern WMIC_AEM_PID = compile("^.*(?<process>(cq.?|aem.?)-.*\\.jar .*),(?<pid>[0-9]+)$", MULTILINE);
     private static final Pattern HTTP_PORT_ARGUMENT = compile("(-quickstart\\.server\\.port|-p|-port)[\\s]+(?<port>[0-9]+)");
@@ -138,10 +138,18 @@ public class Kill extends AemMojo {
             }
         }
 
-        // Here, JPS is not available or provides no data. Try and use system-specific tooling.
+        // Here, JPS is not available or provides no data. Try and use system-specific tooling, i.e. powershell, to retrieve process information.
+        // we assume AEM is running under the current user's account.
         if (isWindows()) {
-            String wmicResult = execute("wmic", "PROCESS", "WHERE", "\"name like 'java%' and commandline like '%-jar %'\"", "GET", "ProcessID,CommandLine", "/Format:csv");
-            return findPidsOfConflictingAemInstances(wmicResult, WMIC_AEM_PID);
+            String psResult = execute(
+                    "powershell.exe",
+                    "-NoProfile",
+                    "-NonInteractive",
+                    "-Command",
+                    "Get-CimInstance Win32_Process -Filter 'Name like ''java%'' AND CommandLine like ''%-jar %''' " +
+                            "| ForEach-Object { $_.CommandLine + ',' + $_.ProcessId }"
+            );
+            return findPidsOfConflictingAemInstances(psResult, WMIC_AEM_PID);
         }
 
         // At this point we may be on any *Nix distro or in a docker container and unable to JPS, so we attempt to find conflicting instances
