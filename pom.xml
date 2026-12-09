@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.unic.maven.plugins</groupId>
     <artifactId>aem-maven-plugin</artifactId>
-    <version>4.0.0</version>
+    <version>4.0.1-SNAPSHOT</version>
     <packaging>maven-plugin</packaging>
     <name>AEM Maven plugin</name>
 
@@ -38,7 +38,7 @@
     <scm>
         <url>https://github.com/unic/maven-aem-plugin</url>
         <connection>scm:git:https://github.com/unic/aem-maven-plugin</connection>
-        <tag>aem-maven-plugin-4.0.0</tag>
+        <tag>HEAD</tag>
     </scm>
 
     <distributionManagement>
